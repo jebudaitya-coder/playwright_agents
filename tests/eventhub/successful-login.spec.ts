@@ -16,17 +16,17 @@ test.describe('Authentication and booking', () => {
     // 4. Verify successful redirect and authenticated navigation.
     await expect(page).toHaveURL('https://eventhub.rahulshettyacademy.com/');
     await expect(page.getByText('jebudaitya@gmail.com')).toBeVisible();
-    await expect(page.getByTestId('nav-home')).toBeVisible();
-    await expect(page.getByTestId('nav-events')).toBeVisible();
-    await expect(page.getByTestId('nav-bookings')).toBeVisible();
+    await expect(page.getByRole('navigation').getByRole('link', { name: 'Home', exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation').getByRole('link', { name: 'Events', exact: true })).toBeVisible();
+    await expect(page.getByRole('navigation').getByRole('link', { name: 'My Bookings', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Admin' })).toBeVisible();
-    await expect(page.getByTestId('logout-btn')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible();
 
     // 5. Reload and verify the session remains valid.
     await page.reload();
 
     await expect(page).not.toHaveURL(/\/login$/);
     await expect(page.getByText('jebudaitya@gmail.com')).toBeVisible();
-    await expect(page.getByTestId('logout-btn')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible();
   });
 });
