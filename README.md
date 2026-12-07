@@ -2,7 +2,33 @@
 
 [![Playwright Tests](https://github.com/jebudaitya-coder/playwright_agents/actions/workflows/playwright.yml/badge.svg)](https://github.com/jebudaitya-coder/playwright_agents/actions/workflows/playwright.yml)
 
-Playwright Agents is a Playwright test automation project for the [EventHub practice application](https://eventhub.rahulshettyacademy.com). It demonstrates maintainable browser tests for authentication and booking workflows using TypeScript.
+Playwright Agents is a Playwright test automation project for the [EventHub practice application](https://eventhub.rahulshettyacademy.com). It demonstrates maintainable browser tests for authentication and booking workflows using TypeScript using the three Playwright Test Agents - Planner, Generator, and Healer. 
+
+The purpose is to let an AI agent act like an autonomous test engineer that can explore, generate, execute, debug, and improve tests, while keeping a human responsible for decisions, validation, and governance. The goal is not only test execution but also reducing the manual effort of creating and maintaining automation suites. Think of it as moving from: 'Human writes every test' to 'Human supervises while AI creates and maintains tests.' AI should own execution and suggestions. Humans should own intent, risk, and approval.
+
+## Test Plan Prompt
+
+The below prompt was used to generate test plan "eventhub.plan.md" file.
+
+Explore the EventHub application, and create a test plan for the scenarios suggested below:
+
+**Context & Requirements:**
+- Target URL / Entry Point: https://eventhub.rahulshettyacademy.com/login
+- Reference Docs: Not Applicable
+- User Roles / Auth State: Not Applicable
+- Login: username - youremail@gmail.com and password - yourpassword
+
+**Coverage Dimensions to Include:**
+Create test cases for the following scenarios, and capture the necessary test data:
+- invalid login for user name and password
+- test password character length 
+- successful login
+- complete the booking for any of the existing events.
+
+**Constraints & Output:**
+- Do NOT write Playwright `.spec.ts` code yet.
+- Group scenarios logically with numbered steps, test data, and clear expected outcomes.
+- Save the final Markdown test plan to `specs/eventhub.plan.md`.
 
 ## Features
 

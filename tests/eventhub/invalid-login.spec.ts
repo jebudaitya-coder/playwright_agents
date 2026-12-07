@@ -32,14 +32,14 @@ test.describe('Authentication and booking', () => {
 
     // 5. Repeat with an unregistered valid-format username.
     await email.fill('unregistered@example.com');
-    await password.fill('Jebu&357@uto');
+    await password.fill('yourpassword');
     await signIn.click();
 
     await expect(page.getByText('Invalid email or password').first()).toBeVisible();
     await expect(page).toHaveURL('https://eventhub.rahulshettyacademy.com/login');
 
     // 5. Repeat with the valid username and an incorrect password.
-    await email.fill('jebudaitya@gmail.com');
+    await email.fill('youremail@gmail.com');
     await password.fill('WrongPassword123!');
     await signIn.click();
 

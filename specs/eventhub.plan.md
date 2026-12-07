@@ -36,7 +36,7 @@ Explore and document authentication and event booking flows on the EventHub appl
 **File:** `specs/eventhub.plan.md`
 
 **Steps:**
-  1. From https://eventhub.rahulshettyacademy.com/login, enter Email = jebudaitya@gmail.com.
+  1. From https://eventhub.rahulshettyacademy.com/login, enter Email = youremail@gmail.comm.
     - expect: The Email field accepts the valid username value.
   2. Enter Password = 1234 (4 characters) and click Sign In.
     - expect: The login request is not accepted.
@@ -49,7 +49,7 @@ Explore and document authentication and event booking flows on the EventHub appl
     - expect: The field accepts exactly 6 characters.
     - expect: The “Password must be at least 6 characters” error should be cleared if validation is implemented correctly.
     - expect: A 6-character value should pass client-side length validation, subject to server authentication; it may then be rejected as an invalid credential with the invalid email/password response.
-  5. Clear the Password field and enter Password = Jebu&357@uto (12 characters: Jebu 4 + & 1 + 357 3 + @ 1 + uto 3).
+  5. Clear the Password field and enter Password = yourpassword (12 characters: Jebu 4 + & 1 + 357 3 + @ 1 + uto 3).
     - expect: The field accepts the full password and masks its display.
     - expect: The password length validation is satisfied.
     - expect: This value proceeds to server authentication and is used in the successful login test.
@@ -64,14 +64,14 @@ Explore and document authentication and event booking flows on the EventHub appl
 **Steps:**
   1. Start from a fresh browser session and navigate to https://eventhub.rahulshettyacademy.com/login.
     - expect: The login form is displayed.
-  2. Enter Username/Email = jebudaitya@gmail.com.
-    - expect: The Email field contains jebudaitya@gmail.com.
-  3. Enter Password = Jebu&357@uto.
+  2. Enter Username/Email = youremail@gmail.com.
+    - expect: The Email field contains youremail@gmail.com.
+  3. Enter Password = yourpassword.
     - expect: The Password field accepts the value and masks it.
   4. Click Sign In.
     - expect: Authentication succeeds.
     - expect: The page redirects to https://eventhub.rahulshettyacademy.com/.
-    - expect: The top navigation shows the signed-in user identity jebudaitya@gmail.com.
+    - expect: The top navigation shows the signed-in user identity youremail@gmail.com.
     - expect: Logout, Events, My Bookings, Home, and Admin controls are available.
   5. Reload the application and verify the session remains valid.
     - expect: The signed-in state or session remains active and the application does not return unexpectedly to the login page.
@@ -102,8 +102,8 @@ Explore and document authentication and event booking flows on the EventHub appl
     - expect: The plus control is available until the event maximum of 4 tickets.
   4. Enter Full Name = Jebu Aditya.
     - expect: The Full Name field contains Jebu Aditya.
-  5. Enter Email = jebudaitya@gmail.com.
-    - expect: The Email field contains jebudaitya@gmail.com.
+  5. Enter Email = youremail@gmail.com.
+    - expect: The Email field contains youremail@gmail.com.
   6. Enter Phone Number = +91 98765 43210.
     - expect: The Phone Number field contains the entered value.
   7. Verify the summary and click Confirm Booking.

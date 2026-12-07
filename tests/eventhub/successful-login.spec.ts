@@ -9,8 +9,8 @@ test.describe('Authentication and booking', () => {
     await page.goto('https://eventhub.rahulshettyacademy.com/login');
 
     // 2-3. Enter valid credentials and submit them.
-    await page.getByRole('textbox', { name: 'Email' }).fill('jebudaitya@gmail.com');
-    await page.getByRole('textbox', { name: 'Password' }).fill('Jebu&357@uto');
+    await page.getByRole('textbox', { name: 'Email' }).fill('youremail@gmail.com');
+    await page.getByRole('textbox', { name: 'Password' }).fill('yourpassword');
     await page.getByRole('button', { name: 'Sign In' }).click();
 
     // 4. Verify successful redirect and authenticated navigation.
@@ -26,7 +26,7 @@ test.describe('Authentication and booking', () => {
     await page.reload();
 
     await expect(page).not.toHaveURL(/\/login$/);
-    await expect(page.getByText('jebudaitya@gmail.com')).toBeVisible();
+    await expect(page.getByText('youremail@gmail.com')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Logout' })).toBeVisible();
   });
 });

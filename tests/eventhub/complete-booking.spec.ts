@@ -7,8 +7,8 @@ test.describe('Authentication and booking', () => {
   test('Complete booking for an existing event', async ({ page }) => {
     // 1. Login with the valid account.
     await page.goto('https://eventhub.rahulshettyacademy.com/login');
-    await page.getByRole('textbox', { name: 'Email' }).fill('jebudaitya@gmail.com');
-    await page.getByRole('textbox', { name: 'Password' }).fill('Jebu&357@uto');
+    await page.getByRole('textbox', { name: 'Email' }).fill('youremail@gmail.com');
+    await page.getByRole('textbox', { name: 'Password' }).fill('UserYourPassword');
     await page.getByRole('button', { name: 'Sign In' }).click();
 
     await expect(page.getByText('jebudaitya@gmail.com')).toBeVisible();
@@ -29,11 +29,11 @@ test.describe('Authentication and booking', () => {
     await expect(page.getByText('Total').locator('..').getByText('$2,500')).toBeVisible();
 
     await page.getByRole('textbox', { name: 'Full Name*' }).fill('Jebu Aditya');
-    await page.getByTestId('customer-email').fill('jebudaitya@gmail.com');
+    await page.getByTestId('customer-email').fill('youremail');
     await page.getByRole('textbox', { name: 'Phone Number*' }).fill('+91 98765 43210');
 
     await expect(page.getByRole('textbox', { name: 'Full Name*' })).toHaveValue('Jebu Aditya');
-    await expect(page.getByTestId('customer-email')).toHaveValue('jebudaitya@gmail.com');
+    await expect(page.getByTestId('customer-email')).toHaveValue('youremail');
     await expect(page.getByRole('textbox', { name: 'Phone Number*' })).toHaveValue('+91 98765 43210');
 
     // 4. Confirm booking and verify the confirmation summary.

@@ -12,7 +12,7 @@ test.describe('Authentication and booking', () => {
     const password = page.getByRole('textbox', { name: 'Password' });
     const signIn = page.getByRole('button', { name: 'Sign In' });
 
-    await email.fill('jebudaitya@gmail.com');
+    await email.fill('youremail@gmail.com');
     await expect(email).toHaveValue('jebudaitya@gmail.com');
 
     // 2. Verify a 4-character password is rejected.
@@ -36,8 +36,8 @@ test.describe('Authentication and booking', () => {
     await expect(page.getByText('Password must be at least 6 characters')).not.toBeVisible();
 
     // 5. Verify the valid-length account password is accepted by the length rule.
-    await password.fill('Jebu&357@uto');
-    await expect(password).toHaveValue('Jebu&357@uto');
+    await password.fill('yourpassword');
+    await expect(password).toHaveValue('yourpassword');
     await signIn.click();
 
     await expect(page).toHaveURL('https://eventhub.rahulshettyacademy.com/');
